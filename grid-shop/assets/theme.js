@@ -1012,7 +1012,7 @@
 
 
   /* ================= long product names: instead of cutting off with "…", show the name a piece at a time =================
-     each label is split into the biggest word groups that fit its cell; every 1.4s all labels step to their next
+     each label is split into the biggest word groups that fit its cell; every 4.5s all labels step to their next
      piece with a quick wipe. Names that fit are left alone. Re-split whenever a cell changes width (layout modes). */
   (() => {
     const codes = $$('.item .label__code'); if (!codes.length) return;
@@ -1037,7 +1037,10 @@
         if (cur) parts.push(cur);
       }
       meas.remove();
-      el._parts = parts.length > 1 ? parts : null; el._i = 0;
+      const np = parts.length > 1 ? parts : null;
+      // same split as before (a resize from our own swap): keep the piece on show instead of snapping back
+      if (np && el._parts && np.join('\n') === el._parts.join('\n')) { lab.classList.add('is-cycling'); return; }
+      el._parts = np; el._i = 0;
       el.textContent = el._parts ? el._parts[0] : full;
       lab.classList.toggle('is-cycling', !!el._parts);
     };
@@ -1051,9 +1054,9 @@
         if (!el._parts || el.closest('.label.is-alt')) return;
         const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
         el._i = (el._i + 1) % el._parts.length; el.textContent = el._parts[el._i];
-        el.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 320, easing: 'cubic-bezier(.65,0,.35,1)' });
+        el.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 900, easing: 'cubic-bezier(.65,0,.35,1)' });
       });
-    }, 1400);
+    }, 4500);
   })();
 
   /* ================= redaction: marker strokes + decrypt reveal ================= */

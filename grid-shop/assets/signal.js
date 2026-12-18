@@ -661,7 +661,7 @@
         const vis = labs.filter(l => { if (!l.classList.contains('is-word') || l.classList.contains('is-morph') || l.classList.contains('is-alt') || l.classList.contains('is-cycling')) return false; const r = l.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; });
         const lab = vis[(Math.random() * vis.length) | 0]; if (!lab) return;
         draw(lab); morph(lab, false).then(() => setTimeout(() => word(lab), 900));
-      }, 5200);
+      }, 15000);
       let q = 0; addEventListener('resize', () => { clearTimeout(q); q = setTimeout(() => labs.forEach(draw), 200); });
     });
   })();

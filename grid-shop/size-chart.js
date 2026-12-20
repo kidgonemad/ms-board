@@ -41,7 +41,7 @@
   function tick() {
     var h = handle(); if (!h || !CH[h]) return;
     if (!document.getElementById('ms-sc-css')) { var st = document.createElement('style'); st.id = 'ms-sc-css'; st.textContent = css; document.head.appendChild(st); }
-    var box = document.querySelector('.s-buy__sizes, .g-sizes, .o-sizes');
+    var box = document.querySelector('.s-buy__sizes, .g-sizes, .o-sizes, .m-sizes');
     if (!box || (box.nextElementSibling && box.nextElementSibling.classList.contains('ms-sc-btn'))) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'ms-sc-btn'; b.textContent = 'Size chart';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(h); });

@@ -12,7 +12,7 @@
 .s-pill[disabled]{opacity:.4;cursor:not-allowed}
 /* ---- buy panel on piece pages (sits where the chat widget sat) ---- */
 .s-buy{position:fixed;z-index:120;right:max(15px,2.8vw);top:50%;margin-top:-170px;width:min(360px,calc(100vw - 30px));box-sizing:border-box;padding:18px;border-radius:max(10px,.7vw);background:var(--s-dark);color:var(--s-lg);font-family:var(--s-sans);opacity:0;transform:translateY(16px);transition:opacity .6s var(--s-ttf),transform .8s var(--s-ttf);pointer-events:none}
-.s-buy.is-on{opacity:1;transform:none;pointer-events:auto}
+.s-buy.is-on{opacity:1;transform:none;pointer-events:auto}body:has([class*="Menu_isOpen"]) .s-buy.is-on,body:has([class*="Menu_isOpen"]) .s-buy{opacity:0;transform:translateY(16px);pointer-events:none}
 .s-buy.is-shake{animation:s-shake .45s}
 @keyframes s-shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 .s-buy__top{display:flex;justify-content:space-between;align-items:center;opacity:.9}

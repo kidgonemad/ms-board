@@ -16,6 +16,23 @@
       var i = el('i'); i.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + (x2 - x) + 'px;height:' + (y2 - y) + 'px;--k:' + (k++); box.appendChild(i);
     });
   }
+  // the desktop's elastic word: each letter widens or narrows by its distance from a focus point, the bands bend toward it
+  function warp(box, W, H, fx, fy, sp) {
+    var els = box.children; if (!els.length) return;
+    var LT = [{ l: 'M', a: 0, b: 660 / 1296 }, { l: 'S', a: 676 / 1296, b: 1 }], gap = 16 / 1296;
+    var ds = LT.map(function (L) { return Math.hypot((L.a + L.b) / 2 - fx, .5 - fy); }), av = (ds[0] + ds[1]) / 2;
+    var f = function (d) { return Math.max(.15, 1 + 1.6 * sp * (d - av)); };
+    var w0 = (LT[0].b - LT[0].a) * f(ds[0]), g = gap * f(ds[0]), w1 = (LT[1].b - LT[1].a) * f(ds[1]), tot = w0 + g + w1;
+    var box2 = { M: [0, w0 / tot * W], S: [(w0 + g) / tot * W, W] };
+    var t = 1.4 * sp, n = 1 / (1 + t), r = Math.min(.999, Math.max(.001, fy));
+    var vy = function (e) { return e <= r ? r * Math.pow(e / r, n) : r + (1 - r) * (1 - Math.pow((1 - e) / (1 - r), n)); };
+    D.modules.forEach(function (m, k) {
+      var L = m.l === 'M' ? LT[0] : LT[1], bx = box2[m.l], lw = (L.b - L.a) * 1296;
+      var x = Math.round(bx[0] + (m.x - L.a * 1296) / lw * (bx[1] - bx[0])), x2 = Math.round(bx[0] + (m.x + m.w - L.a * 1296) / lw * (bx[1] - bx[0]));
+      var y = Math.round(vy(m.y / 273) * H), y2 = Math.round(vy((m.y + m.h) / 273) * H), e = els[k];
+      e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.width = (x2 - x) + 'px'; e.style.height = (y2 - y) + 'px';
+    });
+  }
   function build() {
     var rows = D.rows, pics = D.pictures, L = D.links;
     root = el('div', 'mp'); root.setAttribute('data-ms-phone', '');
@@ -62,6 +79,20 @@
     var fw = root.querySelector('.mp-fin__word');
     function size() { modules(pw, innerWidth, innerHeight); modules(fw, fw.clientWidth, fw.clientHeight); }
     size(); addEventListener('resize', size);
+    // the finale keeps moving: the focus drifts on its own and follows a finger on the word
+    var fin = root.querySelector('.mp-fin'), FX = .5, FY = .5, SP = 0, tg = null, live = false, t0 = 0, raf = 0;
+    function tick(now) {
+      raf = 0; if (!live) return; if (!t0) t0 = now; var t = (now - t0) / 1000, ramp = Math.min(1, Math.max(0, (t - 1.1) / 1.2));
+      var ax = tg ? tg[0] : .5 + .46 * Math.sin(t * .62), ay = tg ? tg[1] : .5 + .44 * Math.sin(t * .97 + 1.3);
+      FX += (ax - FX) * .06; FY += (ay - FY) * .06; SP += ((tg ? 1 : .55 + .45 * Math.sin(t * .41)) * ramp - SP) * .05;
+      warp(fw, fw.clientWidth, fw.clientHeight, FX, FY, SP); raf = requestAnimationFrame(tick);
+    }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      new IntersectionObserver(function (es) { live = es[0].isIntersecting; if (live && !raf) raf = requestAnimationFrame(tick); }).observe(fin);
+      var pt = function (e) { var b = fw.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; tg = [Math.min(1, Math.max(0, (p.clientX - b.left) / b.width)), Math.min(1, Math.max(0, (p.clientY - b.top) / b.height))]; };
+      fw.addEventListener('pointermove', pt); fw.addEventListener('touchmove', pt, { passive: true });
+      ['pointerleave', 'touchend'].forEach(function (ev) { fw.addEventListener(ev, function () { tg = null; }); });
+    }
     requestAnimationFrame(function () { pre.classList.add('is-on'); setTimeout(function () { pre.classList.add('is-off'); root.classList.add('is-in'); }, 1900); setTimeout(function () { pre.remove(); }, 3200); });
     // things climb in as they come on screen
     io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });

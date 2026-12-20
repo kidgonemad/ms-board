@@ -37,6 +37,6 @@
   }
   var qs = new URLSearchParams(location.search);
   if (qs.get('add')) { add(qs.get('add'), 1); history.replaceState(null, '', location.pathname); }
-  function ready() { banner(); refresh(); }
+  function ready() { refresh(); }  // no demo banner (user asked)
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
 })();

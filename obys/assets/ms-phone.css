@@ -1,0 +1,88 @@
+/* MS Grids, phone layout (see ms-phone.js). Same ground, ink, rule and type as the desktop site. */
+html.ms-phone, html.ms-phone body { height: auto !important; overflow: visible !important; overscroll-behavior: auto !important; }
+html.ms-phone .stub { display: none !important; }
+.mp { --g: #dedfd9; --ink: #000; --rule: #e1e1e1; --pad: 14px; font-family: "Obys Sans", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+.mp[hidden] { display: none; }
+.mp a, .mp button { color: inherit; text-decoration: none; font: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: block; width: 100%; }
+.mp i { font-style: normal; }
+/* climbing lines and letters */
+.mp-l { display: block; overflow: hidden; white-space: nowrap; }
+.mp-l > i { display: block; transform: translateY(105%); transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+.mp-quiet > i { color: #b2b2b2; }
+.mp-w { display: inline-block; white-space: nowrap; }
+.mp-ch { display: inline-block; overflow: hidden; vertical-align: top; margin-right: -.06em; }
+.mp-ch > i { display: block; transform: translateY(105%); transition: transform 1s cubic-bezier(.22, 1, .36, 1) calc(var(--k) * .045s); }
+.mp-in.is-on .mp-l > i, .mp.is-in .mp-intro .mp-l > i, .mp.is-in .mp-head .mp-ch > i, .mp-in.is-on .mp-ch > i { transform: none; }
+.mp-in.is-on .mp-l:nth-child(2) > i { transition-delay: .06s; } .mp-in.is-on .mp-l:nth-child(3) > i { transition-delay: .12s; }
+/* preloader */
+.mp-pre { position: fixed; inset: 0; z-index: 60; background: var(--g); transition: transform 1.1s cubic-bezier(.65, 0, .35, 1); }
+.mp-pre__word { position: absolute; inset: 0; }
+.mp-pre__word i { position: absolute; background: var(--ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 1.05s cubic-bezier(.22, 1, .36, 1) calc(var(--k) * .04s); }
+.mp-pre.is-on .mp-pre__word i { transform: none; }
+.mp-pre.is-off { transform: translateY(-100%); }
+/* corners */
+.mp-head { position: fixed; z-index: 40; left: var(--pad); right: var(--pad); top: 8px; display: flex; justify-content: space-between; align-items: flex-start; font-size: 40px; line-height: 1.1; letter-spacing: -.06em; color: #fff; mix-blend-mode: difference; pointer-events: none; }
+.mp-head a { pointer-events: auto; width: auto; }
+/* intro: the record */
+.mp-page { padding: 74px var(--pad) 0; font-size: 12px; line-height: 14px; letter-spacing: -.02em; }
+.mp-meta { margin: 0 0 12px; }
+.mp-list { margin-top: 26px; border-top: 1px solid var(--rule); }
+.mp-row { position: relative; display: grid !important; grid-template-columns: 34px 1fr auto; gap: 8px; padding: 9px 0 10px; }
+.mp-row .mp-t { padding-left: 0; } .mp-row:nth-child(even) .mp-t { padding-left: 22px; }
+.mp-rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rule); transform: scaleX(0); transform-origin: 0 0; transition: transform 1.1s cubic-bezier(.22, 1, .36, 1); }
+.mp-in.is-on .mp-rule { transform: none; }
+a.mp-row .mp-t .mp-l:first-child > i { text-decoration: underline; text-underline-offset: 2px; }
+.mp-hint { margin: 26px 0 0; color: #b2b2b2; }
+.mp.is-in .mp-hint .mp-l > i { transition-delay: .5s; }
+/* entries with photos */
+.mp-grid { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 10px; row-gap: 34px; margin-top: 70px; }
+.mp-ent { position: relative; grid-column: 1 / -1; }
+.mp-ent--right { grid-column: 3 / -1; } .mp-ent--left { grid-column: 1 / 5; } .mp-ent--half { grid-column: 2 / 6; }
+.mp-bar { display: block; height: 6px; background: var(--ink); transform: scaleX(0); transform-origin: 0 0; transition: transform 1.2s cubic-bezier(.65, 0, .35, 1); }
+.mp-in.is-on .mp-bar { transform: none; }
+.mp-ent__head { display: grid; grid-template-columns: 24px 1fr auto; gap: 6px; padding: 6px 0 10px; }
+.mp-frame { display: block; position: relative; overflow: hidden; background: var(--g); clip-path: inset(22% 22% 22% 22%); transition: clip-path 1.3s cubic-bezier(.65, 0, .35, 1) .15s; }
+.mp-frame img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); transition: transform 1.6s cubic-bezier(.22, 1, .36, 1) .15s; }
+.mp-in.is-on .mp-frame { clip-path: inset(0 0 0 0); } .mp-in.is-on .mp-frame img { transform: none; }
+a.mp-ent .mp-t .mp-l:first-child > i, button.mp-ent .mp-time i { text-decoration: underline; text-underline-offset: 2px; }
+/* the story */
+.mp-story { margin: 90px calc(-1 * var(--pad)) 0; }
+.mp-step { position: relative; display: block; height: 78vh; min-height: 460px; border-top: 1px solid var(--rule); overflow: hidden; }
+.mp-cols { position: absolute; inset: 0 var(--pad); display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.mp-cols i { display: block; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 100% / 100% 0; transition: background-size 1.3s cubic-bezier(.65, 0, .35, 1); }
+.mp-step.is-on .mp-cols i { background-size: 100% 34%; } .mp-step.is-on .mp-cols i:nth-child(2) { transition-delay: .08s; background-size: 100% 52%; } .mp-step.is-on .mp-cols i:nth-child(3) { transition-delay: .16s; background-size: 100% 22%; } .mp-step.is-on .mp-cols i:nth-child(4) { transition-delay: .24s; background-size: 100% 44%; }
+.mp-step__n { position: absolute; left: var(--pad); top: 14px; }
+.mp-cap { position: absolute; left: var(--pad); right: var(--pad); bottom: 8px; display: flex; justify-content: space-between; font-size: 13vw; line-height: 1; letter-spacing: -.06em; color: #fff; mix-blend-mode: difference; }
+/* the words */
+.mp-words { margin: 90px 0 0; }
+.mp-big { font-size: 25vw; line-height: .9; letter-spacing: -.06em; white-space: nowrap; }
+.mp-big:nth-child(2) { padding-left: 18vw; } .mp-big:nth-child(3) { padding-left: 4vw; } .mp-big:nth-child(4) { text-align: right; }
+.mp-big .mp-ch > i { transform: translateY(105%) rotate(14deg); transform-origin: 0 100%; transition-duration: 1.2s; }
+.mp-big.is-on .mp-ch > i { transform: none; }
+.mp-big--last { font-size: 19vw; margin-top: 18px; }
+.mp-say { margin: 26px 0 0; } .mp-say--mid { padding-left: 38%; } .mp-say--r { text-align: right; }
+.mp-say .mp-l, .mp-say--r .mp-l { display: inline-block; }
+/* about */
+.mp-about { margin-top: 110px; }
+.mp-big--about { font-size: 30vw; margin-bottom: 26px; }
+.mp-copy { margin-bottom: 34px; } .mp-copy .mp-l { white-space: normal; } .mp-gap { display: block; height: 14px; }
+.mp-table { border-top: 1px solid var(--rule); }
+.mp-trow { position: relative; display: grid !important; grid-template-columns: 34px 1fr auto; gap: 8px; padding: 10px 0 12px; }
+.mp-say2 { position: relative; align-self: start; }
+.mp-say2 u { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 100% 0; transition: transform .9s cubic-bezier(.65, 0, .35, 1) .3s; }
+.mp-trow.is-on .mp-say2 u { transform: none; transform-origin: 0 0; }
+.mp-credits { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; margin: 34px 0 0; }
+.mp-rights { margin: 34px 0 0; opacity: .3; }
+/* finale */
+.mp-fin { position: relative; margin: 70px calc(-1 * var(--pad)) 0; height: 92vh; min-height: 520px; background: var(--g); overflow: hidden; }
+.mp-fin__word { position: absolute; left: 0; right: 0; top: 0; bottom: 64px; }
+.mp-fin__word i { position: absolute; background: var(--ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 1.2s cubic-bezier(.22, 1, .36, 1) calc(var(--k) * .04s); }
+.mp-fin.is-on .mp-fin__word i { transform: none; }
+.mp-fin__note { position: absolute; left: var(--pad); right: var(--pad); bottom: 22px; margin: 0; display: flex; gap: 10px; justify-content: center; font-size: 12px; }
+.mp-fin__note a { display: inline; width: auto; text-decoration: underline; text-underline-offset: 2px; }
+/* the film */
+.mp-film { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .92); transform: translateY(-100%); transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
+.mp-film.is-on { transform: none; } .mp-film[hidden] { display: none; }
+.mp-film video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.mp-film__x { position: absolute !important; top: 16px; right: 14px; width: auto !important; color: #fff !important; font-size: 12px !important; }
+[data-demo-banner] { font-family: "Obys Sans", Arial, sans-serif !important; }

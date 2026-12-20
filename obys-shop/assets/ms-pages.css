@@ -20,7 +20,7 @@ i{font-style:normal}
 /* fixed corners, as on the record */
 .o-head{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:16px var(--m);mix-blend-mode:difference;color:#fff;pointer-events:none}
 .o-head a{pointer-events:auto}
-.o-mark{font-size:44px;line-height:.8;letter-spacing:-.06em}
+.o-mark{display:block;padding-top:2px}.ms-logo{display:block;width:230px;aspect-ratio:1324/173;background:currentColor;-webkit-mask:url(ms-logo.svg) 0 0/contain no-repeat;mask:url(ms-logo.svg) 0 0/contain no-repeat}
 .o-bagl{font-size:14px;padding-top:4px}
 .o-bagl:hover,.o-mark:hover{opacity:.6}
 .o-page{padding:0 var(--m) 120px}
@@ -109,7 +109,7 @@ i{font-style:normal}
 @media (max-width:900px){
  :root{--m:14px;--gut:10px}
  body{font-size:13px}
- .o-mark{font-size:36px}
+ .ms-logo{width:168px}
  .o-meta{padding-top:74px}.o-meta>*{grid-column:span 6}
  .o-name{font-size:15.5vw;margin-top:22px}
  .o-prod{margin-top:30px}

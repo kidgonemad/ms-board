@@ -86,3 +86,10 @@ a.mp-ent .mp-t .mp-l:first-child > i, button.mp-ent .mp-time i { text-decoration
 .mp-film video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .mp-film__x { position: absolute !important; top: 16px; right: 14px; width: auto !important; color: #fff !important; font-size: 12px !important; }
 [data-demo-banner] { font-family: "Obys Sans", Arial, sans-serif !important; }
+/* the OG MS logo in place of the "MS" title letters (desktop); the letters still climb, each carrying its half of the logo */
+.intro__word[data-left="493"] .intro__mask i { display: block; color: transparent; background: #fff; -webkit-mask: url(ms-logo-m.svg) 0 var(--ms-y, 64%) / 100% auto no-repeat; mask: url(ms-logo-m.svg) 0 var(--ms-y, 64%) / 100% auto no-repeat; width: 1.36em; }
+.intro__word[data-left="493"] .intro__mask + .intro__mask { margin-left: .04em; }
+.intro__word[data-left="493"] .intro__mask + .intro__mask i { -webkit-mask-image: url(ms-logo-s.svg); mask-image: url(ms-logo-s.svg); width: 1.28em; }
+/* phone header and shop pages */
+.ms-logo { display: block; background: currentColor; -webkit-mask: url(ms-logo.svg) 0 100% / contain no-repeat; mask: url(ms-logo.svg) 0 100% / contain no-repeat; aspect-ratio: 1324 / 173; }
+.mp-head .ms-logo { width: 168px; margin-top: 12px; }

@@ -22,7 +22,7 @@
     // preloader: the ground, the modular word rising, then everything lifts away
     var pre = el('div', 'mp-pre'); var pw = el('div', 'mp-pre__word'); pre.appendChild(pw);
     // fixed corners, as the desktop title ends up
-    var head = el('div', 'mp-head', '<a href="' + BASE + '">' + word('MS') + '</a><span>' + word('26') + '</span>');
+    var head = el('div', 'mp-head', '<a href="' + BASE + '" aria-label="Manifested Studios"><span class="mp-ch"><i style="--k:0"><span class="ms-logo"></span></i></span></a><span>' + word('26') + '</span>');
     var h = '';
     h += '<section class="mp-intro"><p class="mp-meta">' + line('Manifested Studios® × Made in Canada') + '</p>' +
          '<p class="mp-meta">' + line('The Record — 2026. 3 pieces, 18 entries.') + line('Cut by hand, filed on record.', 'mp-quiet') + '</p>' +

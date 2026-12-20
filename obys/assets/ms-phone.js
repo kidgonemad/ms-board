@@ -57,7 +57,7 @@
         '<span class="mp-frame" style="aspect-ratio:' + p.w + '/' + p.h + '"><img src="' + p.src + '" alt="" loading="lazy"></span></' + tag.split(' ')[0] + '>';
     }).join('') + '</section>';
     // the story: three steps, columns ruling the format
-    h += '<section class="mp-story">' + [['Cut the Pattern', '3 Pieces', 'Cut'], ['Sew by Hand', '1 of 1', 'Sewn'], ['File on Record', '2026', 'Filed']].map(function (s, i) {
+    h += '<section class="mp-story">' + [['Cut the Pattern', '8 Pieces', 'Cut'], ['Sew by Hand', '1 of 1', 'Sewn'], ['File on Record', '2026', 'Filed']].map(function (s, i) {
       return '<div class="mp-step mp-in"><span class="mp-cols"><i></i><i></i><i></i><i></i></span><span class="mp-step__n">' + line('● ' + s[0]) + '</span><span class="mp-cap">' + word(s[1].toUpperCase()) + word(s[2].toUpperCase(), 'mp-r') + '</span></div>';
     }).join('') + '</section>';
     // the words

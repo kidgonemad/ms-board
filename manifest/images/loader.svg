@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="255.92" cy="255.921" r="127.5" stroke="white"/>
+<circle opacity="0.5" cx="255.92" cy="255.921" r="153.5" stroke="white"/>
+<circle opacity="0.3" cx="255.92" cy="255.921" r="178.5" stroke="white"/>
+<circle opacity="0.1" cx="255.92" cy="255.921" r="192.5" stroke="white"/>
+<circle cx="255.92" cy="255.921" r="142" stroke="white" stroke-width="4" stroke-dasharray="3 60"/>
+<circle cx="255.92" cy="255.921" r="142.5" transform="rotate(2 255.92 255.921)" stroke="white" stroke-width="3" stroke-dasharray="1 60"/>
+<circle cx="255.918" cy="255.921" r="165.265" transform="rotate(11 255.918 255.921)" stroke="white" stroke-width="4" stroke-dasharray="2 60"/>
+<circle cx="255.92" cy="255.921" r="165.765" transform="rotate(13 255.92 255.921)" stroke="white" stroke-width="3" stroke-dasharray="1 60"/>
+<circle cx="255.919" cy="255.921" r="194.367" transform="rotate(18 255.919 255.921)" stroke="white" stroke-width="4" stroke-dasharray="1 60"/>
+<circle cx="255.92" cy="255.922" r="194.867" transform="rotate(20 255.92 255.922)" stroke="white" stroke-width="3" stroke-dasharray="1 60"/>
+</svg>

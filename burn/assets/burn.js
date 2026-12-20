@@ -93,8 +93,9 @@ function home(){var S=PR['bulletproof-sweater'],C=PR['bracelet'],Z=PR['restraint
 '<p class="mute" style="margin:18px auto 0;white-space:nowrap;font-size:clamp(14px,4.8vw,24px)!important;line-height:1.35">Cotton sweater, custom bullet implants.</p>'+
 '<div style="display:flex;gap:14px;justify-content:center;margin-top:30px;flex-wrap:wrap"><a class="btn btn-primary" href="'+S.url+'">Buy</a><a class="btn btn-ghost" href="#lineup">See the lineup</a></div>'+
 '<a class="card herolink" href="'+S.url+'" aria-label="Shop '+esc(S.name)+'" style="max-width:640px;margin:56px auto 0;border-radius:28px">'+pic(S.imgs[0],S.name,'width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#fff;padding:8%',1500,1)+'</a></section>'+
-'<section class="dk"><div class="wrap dk-in"><h2 class="dk-h">Through the wire.</h2><p class="dk-p">Silver plated. One size, adjustable.</p><a class="tlink dk-a" href="'+C.url+'">Shop the cuff ›</a>'+
-'<a class="dk-stage" href="'+C.url+'" aria-label="Shop '+esc(C.name)+'"><img class="dk-img bts-nowarm" src="'+C.trim[0]+'" alt="'+esc(C.name)+'" loading="lazy" decoding="async"></a></div></section>'+
+'<section style="padding:0 22px 110px"><div class="wrap">'+
+'<div class="card" style="display:flex;flex-direction:column"><div class="duo-txt"><h3 style="font-size:28px;font-weight:700;letter-spacing:-.015em">Through the wire.</h3><p class="mute" style="margin-top:8px;font-size:17px;line-height:1.5">Silver plated. One size, adjustable.</p><a class="tlink" href="'+C.url+'" style="display:inline-block;margin-top:10px;font-size:17px">Shop the cuff ›</a></div>'+'<img class="duo-img bts-nowarm" src="'+C.imgs[0]+'" alt="'+esc(C.name)+'" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:6%">'+'</div>'+
+'</div></section>'+
 '<section id="lineup" style="padding:24px 22px 110px"><div class="wrap"><h2 style="margin:0 0 32px;font-size:40px;font-weight:700;letter-spacing:-.02em">The lineup. <span class="mute sub1">Eight pieces, one studio.</span></h2><div class="grid2 rail" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+
 ORDER.map(function(h){var P=PR[h];return tile(P,P.imgs[0],P.tag,P.name,P.url);}).join('')+'</div></div></section>'+
 '<section style="background:#fff;padding:110px 22px"><div class="wrap"><h2 class="big-h1" style="font-size:56px;font-weight:700;letter-spacing:-.025em;line-height:1.05;text-align:center">Made in Canada.</h2>'+
@@ -102,7 +103,7 @@ ORDER.map(function(h){var P=PR[h];return tile(P,P.imgs[0],P.tag,P.name,P.url);})
 '<div class="card" style="border-radius:28px;max-width:640px;margin:0 auto">'+'<img class="bts-nowarm" src="'+Z.imgs[0]+'" alt="'+esc(Z.name)+'" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;padding:8%;display:block;background:#fff">'+'</div></div></section>'+
 '<section style="background:#fff;padding:40px 22px 110px"><div class="wrap bento">'+
 bento('Cut and sewn.','High quality garments, made locally.',PR['slayr-sweats-washed-black'],1,'b1')+
-bento('Finished in-house.','Distressed, oxidized and finished by hand.',PR['bracelet'],1,'b2 bdk')+
+bento('Finished in-house.','Distressed, oxidized and finished by hand.',PR['bracelet'],1,'b2')+
 bento('Made to order.','Every order ships within 3 to 5 weeks.',PR['bulletproof-sweater'],1,'b3')+'</div></section>';}
 function bento(h,p,P,i,c){return '<a class="card bt '+c+'" href="'+P.url+'" aria-label="'+esc(P.name)+'"><div class="bt-t"><h3>'+h+'</h3><p>'+p+'</p></div><div class="bt-i"><img class="bts-nowarm" src="'+(P.trim[i]||P.trim[0])+'" alt="" loading="lazy" decoding="async"></div></a>';}
 var SW={'bulletproof-sweater':'#1d1d1f','slayr-sweats-ash-v2-samples-copy-1':'#9a968f','bracelet':'linear-gradient(135deg,#f4f4f4,#9c9c9c 55%,#5a5a5a)','slayr-sweats-washed-black':'#45454a','second-skin-leather-pants':'linear-gradient(135deg,#3a3a3c,#000 60%)','second-skin-crop-tee':'linear-gradient(135deg,#3a3a3c,#000 60%)','restraint-zip-hoodie':'#a8a8ad','slayr-shorts-camo':'conic-gradient(#8a8a85 0 25%,#5f605b 0 50%,#b4b3ad 0 75%,#76776f 0)'};

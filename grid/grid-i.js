@@ -9,7 +9,7 @@
     var tc = top.querySelectorAll('.char'), bc = bot.querySelectorAll('.char');
     if (tc.length < 4 || bc.length < 5) { if (n++ < 100) setTimeout(go, 50); return; }
     var ti = tc[3], bi = bc[4], w = bot.querySelector('.word') || bot;
-    bi.classList.add('ms-flip-i');
+    if (!bi.querySelector('.ms-flip-i')) bi.innerHTML = '<span class="ms-flip-i">' + bi.textContent + '</span>';
     function align() {
       w.style.transform = '';
       var a = ti.getBoundingClientRect(), b = bi.getBoundingClientRect();

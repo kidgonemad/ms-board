@@ -29,7 +29,14 @@
       (one ? '' : '<div class="s-buy__sizes">' + vs.map(function (v) { return '<button type="button" class="s-size' + (v.ok ? '' : ' is-out') + (picked === v.id ? ' is-on' : '') + '" data-v="' + v.id + '"' + (v.ok ? '' : ' disabled aria-disabled="true"') + '>' + esc(v.size) + '</button>'; }).join('') + '</div>') +
       '<button type="button" class="s-pill s-pill--add" data-add' + (any ? '' : ' disabled') + '>' + (any ? (picked || one ? 'Add to bag' : 'Pick a size') : 'Sold out') + '</button>' +
       '<p class="s-buy__msg s-mono" data-msg></p>';
-    requestAnimationFrame(function () { panel.classList.add('is-on'); });
+    // wait for the site's black loading screen (mounts a moment after this script) to fade before the panel slides in
+    (function show() {
+      var pl = document.querySelector('[class*="Preloader_root"]'), now = performance.now();
+      if (pl) window.__msPLseen = 1;
+      var busy = pl && getComputedStyle(pl).display !== 'none' && +getComputedStyle(pl).opacity > 0.05;
+      if (busy || (!window.__msPLseen && now < 1500)) return setTimeout(show, 120);
+      setTimeout(function () { if (cur === h) panel.classList.add('is-on'); }, window.__msPLseen && now < 8000 ? 250 : 0);
+    })();
   }
   function onClick(e) {
     var s = e.target.closest('[data-v]'); if (s && !s.disabled) { picked = s.getAttribute('data-v'); drawPanel(); return; }

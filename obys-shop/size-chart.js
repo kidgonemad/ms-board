@@ -10,7 +10,7 @@
              ['3', 'Leg opening', ['13', '13.5', '14', '14.5']]]
     }
   };
-  var css = '.ms-sc-btn{display:inline-flex;align-items:center;gap:.5em;margin:10px 0 0;padding:0;background:none;border:0;color:inherit;font:inherit;font-size:12px;letter-spacing:.04em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.8}' +
+  var css = '.ms-sc-btn{display:inline-flex;align-items:center;gap:.5em;margin:2px 0 16px;padding:0;background:none;border:0;color:inherit;font:inherit;font-size:12px;letter-spacing:.04em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.8}' +
     '.ms-sc-btn:hover{opacity:1}' +
     '.ms-sc{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .35s ease;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
     '.ms-sc.is-on{opacity:1;pointer-events:auto}' +

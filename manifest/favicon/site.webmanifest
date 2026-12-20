@@ -3,12 +3,12 @@
   "short_name": "MS",
   "icons": [
     {
-      "src": "/ms-board/brand/icon-192.png?v=2",
+      "src": "/ms-board/brand/icon-192.png?v=3",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/ms-board/brand/icon-512.png?v=2",
+      "src": "/ms-board/brand/icon-512.png?v=3",
       "sizes": "512x512",
       "type": "image/png"
     }

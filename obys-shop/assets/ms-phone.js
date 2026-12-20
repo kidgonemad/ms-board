@@ -42,7 +42,7 @@
     var head = el('div', 'mp-head', '<a href="' + BASE + '" aria-label="Manifested Studios"><span class="mp-ch"><i style="--k:0"><span class="ms-logo"></span></i></span></a><span>' + word('26') + '</span>');
     var h = '';
     h += '<section class="mp-intro"><p class="mp-meta">' + line('Manifested Studios® × Made in Canada') + '</p>' +
-         '<p class="mp-meta">' + line('The Record — 2026. 3 pieces, 18 entries.') + line('Cut by hand, filed on record.', 'mp-quiet') + '</p>' +
+         '<p class="mp-meta">' + line('The Record — 2026. 8 pieces, 18 entries.') + line('Cut by hand, filed on record.', 'mp-quiet') + '</p>' +
          '<div class="mp-list">' + rows.map(function (r) {
            var k = r.title[0].replace(/:$/, ''), href = L[k];
            return '<' + (href ? 'a href="' + href + '"' : 'div') + ' class="mp-row mp-in"><span class="mp-n">' + line(r.n) + '</span><span class="mp-t">' + r.title.map(function (t) { return line(t); }).join('') + '</span><span class="mp-time">' + line(r.time) + '</span><i class="mp-rule"></i></' + (href ? 'a' : 'div') + '>';
@@ -109,7 +109,7 @@
     document.documentElement.classList.add('ms-phone');
     if (built) { root.hidden = false; return; }
     if (D) return build();
-    fetch(BASE + 'assets/ms-data.json').then(function (r) { return r.json(); }).then(function (d) { D = d; build(); });
+    fetch(BASE + 'assets/ms-data.json?v=1221i').then(function (r) { return r.json(); }).then(function (d) { D = d; build(); });
   };
   window.msPhoneOff = function () { document.documentElement.classList.remove('ms-phone'); if (root) root.hidden = true; };
 })();

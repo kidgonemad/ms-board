@@ -1,7 +1,7 @@
 /* MS Grids: the three piece rows (contents list and grid entries) open their piece. Rows are built by the bundle, so watch for them. */
 (function () {
   var base = (document.querySelector('script[src*="ms-links.js"]').getAttribute('src') || '').replace(/assets\/ms-links\.js.*$/, '');
-  fetch(base + 'assets/ms-data.json').then(function (r) { return r.json(); }).then(function (D) {
+  fetch(base + 'assets/ms-data.json?v=1221i').then(function (r) { return r.json(); }).then(function (D) {
     var keys = Object.keys(D.links);
     function wire() {
       document.querySelectorAll('.intro__entry:not([data-ms]), .grid-entry:not([data-ms])').forEach(function (row) {

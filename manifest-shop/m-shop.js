@@ -1,4 +1,5 @@
 (function(){
+var jf=document.querySelector('[data-join]');if(jf)jf.addEventListener('submit',function(ev){ev.preventDefault();jf.reset();var m=document.querySelector('[data-join-msg]');if(m)m.textContent='■ you are on the list';});
 var top=document.querySelector('.m-top');function st(){top&&top.classList.toggle('is-stuck',scrollY>8)}addEventListener('scroll',st,{passive:true});st();
 var C=window.msDemoCart;if(!C)return;
 var add=document.querySelector('[data-add]'),msg=document.querySelector('[data-msg]'),pick=add&&add.dataset.one||null;

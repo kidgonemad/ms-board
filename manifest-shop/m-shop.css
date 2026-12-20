@@ -104,8 +104,24 @@ border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 24p
 .m-text p{max-width:560px;margin:0 0 12px;text-transform:none;font-size:13px;letter-spacing:.01em}
 .m-muted{color:var(--mute)}
 /* footer */
-.m-foot{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin:70px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.m-foot nav{display:flex;gap:16px;color:var(--mute)}
+.m-foot{margin:70px 0 0;padding:0 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.m-foot-in{max-width:1280px;margin:0 auto}
+.m-join{display:grid;gap:12px;padding:26px 0 24px;border-bottom:1px solid var(--line)}
+.m-join p{margin:0;font:400 clamp(28px,8vw,54px)/.92 var(--sans);letter-spacing:-.035em;text-transform:none}
+.m-join form{display:flex;max-width:460px;border-bottom:1px solid var(--ink)}
+.m-join input{flex:1;min-width:0;height:42px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-transform:uppercase;letter-spacing:.04em;outline:0;border-radius:0}
+.m-join input::placeholder{color:var(--mute)}
+.m-join button{border:0;background:none;padding:0 0 0 12px;color:var(--ink);font:inherit;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.m-join small:empty{display:none}.m-join small{display:block;margin-top:8px;color:var(--mute);font-size:10px}
+.m-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;padding:24px 0 30px}
+.m-cols h3{margin:0 0 10px;font:inherit;color:var(--mute)}
+.m-cols ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.m-cols a{position:relative;display:inline-block}
+.m-cols a::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-3px;width:5px;height:5px;background:currentColor;transform:scale(0);transition:transform .3s var(--ease)}
+.m-cols a:hover::before{transform:none}
+@media(min-width:760px){.m-cols{grid-template-columns:repeat(4,1fr)}.m-join{grid-template-columns:1fr auto;align-items:end}.m-join form{width:420px}}
+.m-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;padding-top:16px;border-top:1px solid var(--line)}
+.m-base .m-legal{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute)}
 /* motion */
 .m-in{opacity:0;transform:translateY(16px);animation:m-in 1s var(--ease) forwards;animation-delay:calc(var(--d,0) * 70ms + 80ms)}
 @keyframes m-in{to{opacity:1;transform:none}}

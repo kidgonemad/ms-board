@@ -47,7 +47,7 @@
       box.style.paddingBottom = pb; box.style.marginBottom = (box.__mb - fs * .4).toFixed(1) + 'px';
       if (box.__mt == null) { box.style.marginTop = ''; box.__mt = parseFloat(getComputedStyle(box).marginTop) || 0; }
       if (box.__pt == null) box.__pt = parseFloat(getComputedStyle(box).paddingTop) || 0;
-      box.style.paddingTop = (box.__pt + fs * .9).toFixed(1) + 'px'; box.style.marginTop = (box.__mt - fs * .9).toFixed(1) + 'px';
+      box.__ext = fs * .9; room();
       var font = getComputedStyle(tc[0]).font, M = metrics(font), up = M.xh * .6;
       // exact baseline of a char: a zero-size inline-block sits on it
       var baseOf = function (c) { var z = document.createElement('span'); z.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; c.appendChild(z); var y = z.getBoundingClientRect().top - mv(c).f; c.removeChild(z); return y; };
@@ -88,7 +88,20 @@
       });
       window.__msGridW = { fi: [fiL, fiW, di], P: P.map(function(q){return q.x}), Q: Q.map(function(q){return q.x}), L: [dt,du,dd,di], m: mS, t: tS, a: aS, u: uS, n: nS, d: dS, i: iS, bars: bars.length };
     }
-    align(); addEventListener('resize', align); if (document.fonts) document.fonts.ready.then(align);
+    // the room above "studios" (for the long strokes) only exists while its letters are in or coming in; once they
+    // start leaving upward it closes, so the word clips away exactly like the original
+    var box0 = bot.parentNode, out = false;
+    function room() {
+      if (box0.__mt == null || !box0.__ext) return;
+      var e = out ? 0 : box0.__ext;
+      box0.style.paddingTop = (box0.__pt + e).toFixed(1) + 'px'; box0.style.marginTop = (box0.__mt - e).toFixed(1) + 'px';
+    }
+    function watch() {
+      var f = 0; [].forEach.call(bc, function (c) { f = Math.min(f, mv(c).f); });
+      var o = f < -0.5; if (o !== out) { out = o; room(); }
+      requestAnimationFrame(watch);
+    }
+    align(); requestAnimationFrame(watch); addEventListener('resize', align); if (document.fonts) document.fonts.ready.then(align);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

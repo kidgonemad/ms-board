@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="43.6042" height="38.3243" viewBox="0 0 43.6042 38.3243" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1000007251" filter="url(#filter0_f_0_45)">
+<g id="Group 1000004193">
+<path id="Vector 402" d="M27.5059 29.1032L15.9826 17.5798" stroke="white" stroke-width="0.641612"/>
+<path id="Vector 403" d="M27.507 17.5808L15.9836 29.1041" stroke="white" stroke-width="0.641612"/>
+<path id="Rectangle 23817" d="M19.3821 25.842L19.3821 20.8749L24.3495 20.8749L24.3495 25.8423L19.3821 25.842Z" fill="white"/>
+</g>
+<path id="Vector 404" d="M9.43385 25.5802L4.34081 34.3112H13.0717" stroke="white" stroke-width="0.891242"/>
+<path id="Vector 405" d="M34.1703 25.5828L39.2634 34.3137H30.5325" stroke="white" stroke-width="0.891242"/>
+<path id="Vector 406" d="M18.1659 11.0308L21.8038 4.48256L25.4417 11.0308" stroke="white" stroke-width="0.891242"/>
+</g>
+<defs>
+<filter id="filter0_f_0_45" x="-1.78814e-07" y="1.78814e-07" width="43.6042" height="38.3243" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.78248" result="effect1_foregroundBlur_0_45"/>
+</filter>
+</defs>
+</svg>

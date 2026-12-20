@@ -80,11 +80,13 @@
     function size() { modules(pw, innerWidth, innerHeight); modules(fw, fw.clientWidth, fw.clientHeight); }
     size(); addEventListener('resize', size);
     // the finale keeps moving: the focus drifts on its own and follows a finger on the word
-    var fin = root.querySelector('.mp-fin'), FX = .5, FY = .5, SP = 0, tg = null, live = false, t0 = 0, raf = 0;
+    var fin = root.querySelector('.mp-fin'), FX = .02, FY = .02, SP = 0, tg = null, live = false, t0 = 0, raf = 0;
     function tick(now) {
       raf = 0; if (!live) return; if (!t0) t0 = now; var t = (now - t0) / 1000, ramp = Math.min(1, Math.max(0, (t - 1.1) / 1.2));
-      var ax = tg ? tg[0] : .5 + .46 * Math.sin(t * .62), ay = tg ? tg[1] : .5 + .44 * Math.sin(t * .97 + 1.3);
-      FX += (ax - FX) * .06; FY += (ay - FY) * .06; SP += ((tg ? 1 : .55 + .45 * Math.sin(t * .41)) * ramp - SP) * .05;
+      // the original phone screen: the focus runs corner to corner, .7s a side, the warp at full strength
+      var C4 = [[.02, .02], [.98, .02], [.98, .98], [.02, .98]], q = t / .7, ci = Math.floor(q) % 4, cf = q - Math.floor(q), A0 = C4[ci], A1 = C4[(ci + 1) % 4];
+      var ax = tg ? tg[0] : A0[0] + (A1[0] - A0[0]) * cf, ay = tg ? tg[1] : A0[1] + (A1[1] - A0[1]) * cf;
+      FX += (ax - FX) * (tg ? .12 : 1); FY += (ay - FY) * (tg ? .12 : 1); SP = ramp;
       warp(fw, fw.clientWidth, fw.clientHeight, FX, FY, SP); raf = requestAnimationFrame(tick);
     }
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

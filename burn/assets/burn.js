@@ -41,7 +41,7 @@ return '<div class="bts-nav-in"><a class="bts-logo" href="'+B+'/" aria-label="Ma
 a('/shop','Store',path==='/shop')+NAV.map(function(x){return a('/shop/p/'+x[0],x[1],path==='/shop/p/'+x[0]);}).join('')+
 '<span class="bts-right"><a class="bts-baglink'+(path==='/cart'?' on':'')+'" href="'+B+'/cart" aria-label="Bag">'+BAG+'<span class="bts-cartn"></span></a>'+
 '<button class="bts-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="bts-mnav"><span></span><span></span></button></span></div>'+
-'<div class="bts-mnav" id="bts-mnav"><ul>'+M.map(function(x,i){return '<li style="--i:'+i+'"><a href="'+B+x[0]+'"'+(path===x[0]?' aria-current="page"':'')+'>'+esc(x[1])+'</a></li>';}).join('')+'</ul></div>';}
+'<div class="bts-mnav" id="bts-mnav" data-nt><ul>'+M.map(function(x,i){return '<li style="--i:'+i+'"'+(/^\/shop\/p\//.test(x[0])?' class="pi"':'')+'><a href="'+B+x[0]+'"'+(path===x[0]?' aria-current="page"':'')+'>'+esc(x[1])+'</a></li>';}).join('')+'</ul></div>';}
 function footHTML(){
 var C={'/shop':[['/shop','Store']],'/cart':[['/cart','Bag']],'/checkout':[['/cart','Bag'],['/checkout','Checkout']],'/about':[['/about','About']]};
 ORDER.forEach(function(h){C['/shop/p/'+h]=[['/shop','Store'],['/shop/p/'+h,PR[h].name]];});

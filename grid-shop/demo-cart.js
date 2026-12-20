@@ -29,12 +29,6 @@
     try { document.dispatchEvent(new CustomEvent('ms-bag', { detail: c })); } catch (e) {}
   }
   window.msDemoCart = { cart: cart, add: add, change: change, money: money, catalog: CAT, root: ROOT };
-  function banner() {
-    var b = document.createElement('div'); b.setAttribute('data-demo-banner', '');
-    b.style.cssText = 'position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;background:#111;color:#eee;font:500 10px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.06em;padding:6px 11px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.35);white-space:nowrap;text-transform:uppercase;pointer-events:none';
-    b.textContent = 'Demo, not the live store';
-    document.body.appendChild(b);
-  }
   var qs = new URLSearchParams(location.search);
   if (qs.get('add')) { add(qs.get('add'), 1); history.replaceState(null, '', location.pathname); }
   function ready() { refresh(); }  // no demo banner (user asked)

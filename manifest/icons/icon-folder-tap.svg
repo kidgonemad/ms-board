@@ -1,6 +1,6 @@
 <svg width="184" height="184" viewBox="0 0 184 184" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g opacity="0.8" filter="url(#filter0_f_2663_1039)">
-<circle cx="92" cy="92" r="37" fill="#AD8AFF"/>
+<circle cx="92" cy="92" r="37" fill="#FF4A4A"/>
 </g>
 <circle cx="32.4507" cy="32.4507" r="32.1507" transform="matrix(-1 0 0 1 124.602 62.0024)" stroke="white" stroke-width="0.6"/>
 <path d="M79.0001 82.4256C79.0001 82.1918 79.1897 82.0022 79.4235 82.0022L92.0412 82.0022H92.4805C92.6048 82.0022 92.7227 82.0568 92.8032 82.1514L94.0151 83.5773C94.0802 83.6538 94.1159 83.751 94.1159 83.8515L94.1158 85.1355L79 85.1354L79.0001 82.4256Z" fill="white"/>

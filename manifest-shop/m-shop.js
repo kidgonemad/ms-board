@@ -13,5 +13,5 @@ function draw(){if(!bag)return;var c=C.cart();if(!c.items.length){bag.innerHTML=
 bag.innerHTML='<div class="m-panel">'+c.items.map(function(it,i){return '<div class="m-line"><a class="m-th" href="'+it.url+'"><img src="'+it.image+'" alt=""></a><div><a class="m-ln" href="'+it.url+'">'+it.product_title+'</a><div class="m-muted" style="margin-top:4px">'+(it.variant_title?'size '+it.variant_title:'one size')+'</div><div class="m-qty"><button data-l="'+(i+1)+'" data-q="'+(it.quantity-1)+'" aria-label="less">-</button><span>'+it.quantity+'</span><button data-l="'+(i+1)+'" data-q="'+(it.quantity+1)+'" aria-label="more">+</button></div></div><span>'+C.money(it.final_line_price)+'</span></div>';}).join('')+'</div>'+
 '<div class="m-sum"><span>subtotal</span><span>'+C.money(c.total_price)+'</span></div><p class="m-muted" style="margin:0 0 16px">shipping and taxes at checkout</p><a class="m-cta" style="width:100%" href="'+C.root+'checkout/">checkout</a>';
 bag.querySelectorAll('[data-l]').forEach(function(b){b.addEventListener('click',function(){C.change(+b.dataset.l,+b.dataset.q)})});}
-document.addEventListener('ms-bag',draw);draw();
+function chip(){var n=C.cart().item_count||0;document.querySelectorAll('[data-bag-n]').forEach(function(b){b.classList.toggle('is-zero',!n)})}document.addEventListener('ms-bag',function(){draw();chip()});draw();chip();
 })();
